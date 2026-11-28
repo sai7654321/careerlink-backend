@@ -1,42 +1,41 @@
-# frontend_app-backend
+# CareerLink Backend
 
-Backend service for the **frontend_app** project.
+Distributed microservices backend for the **CareerLink Platform** (Spring Cloud / Spring Boot).
 
-## Overview
+## Microservices
 
-This repository is the backend counterpart for the frontend application hosted in [frontend_app-frontend](https://github.com/sai7654321/frontend_app-frontend).
+| Service | Port | Description |
+|---------|------|-------------|
+| `AUTH-SERVICE` | 8081 | Authentication & JWT security, user registration/login |
+| `PROFILE-SERVICE` | 8082 | Candidate/employer profile management |
+| `JOB-SERVICE` | 8083 | Job posting & search |
+| `APPLICATION-SERVICE` | 8084 | Job applications (calls Job & Profile services via REST clients) |
 
-## Getting Started
-
-> TODO: Add setup instructions, API documentation, and environment configuration here.
-
-### Prerequisites
-
-- Node.js / Python / Java (as applicable)
-- Package manager of your choice
-
-### Installation
-
-```bash
-# Example (adjust to your stack)
-npm install
-```
-
-### Running
-
-```bash
-npm run dev
-```
-
-## Project Structure
+## Structure
 
 ```
 .
-├── src/          # Source code
-├── tests/        # Tests
-└── README.md
+├── AUTH-SERVICE/
+├── PROFILE-SERVICE/
+├── JOB-SERVICE/
+├── APPLICATION-SERVICE/
+├── CareerLink_Postman_Collection.json
+└── run-all.bat
 ```
 
-## License
+## Running
 
-TBD
+Each service is a standard Spring Boot (Maven) project. You can start them individually:
+
+```bash
+cd AUTH-SERVICE
+mvnw spring-boot:run
+```
+
+Or launch **all 4 services + the frontend** with the provided script:
+
+```bash
+run-all.bat
+```
+
+The Postman collection (`CareerLink_Postman_Collection.json`) contains ready-made requests for testing the APIs.
